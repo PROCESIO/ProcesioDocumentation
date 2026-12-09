@@ -14,9 +14,8 @@ Until you save a version and make it active, nothing about a process changes. A
 process with no versions runs its draft, exactly as processes have always done.
 
 <Callout type="info">
-  **The screenshots for these screens are not in yet.** The steps below name the
-  buttons and panels you are looking for, and the pictures and the full
-  click-by-click walkthrough are added once the designer screens are final.
+  **The pictures for these screens are not in yet.** The steps below are written
+  against the designer as it stands, and screenshots follow in a later update.
 </Callout>
 
 ## Draft, version, active version [#three-words]
@@ -69,12 +68,25 @@ you never have to undo your edits by hand while the schedule waits.
 
 ## Save the draft as a version [#save-a-version]
 
-Open the versions panel of the process and choose **New version**. Give it a name,
-and a description if the name is not enough. PROCESIO takes the design as the draft
-has it right now, gives it the next free number, and records who saved it and when.
+1. Open the process in the **Process Designer**.
+2. Open **Versions** in the canvas sidebar. Its label carries the active version, so
+   you can read which one is live without opening it.
+3. Choose **New version**.
+4. Fill in **What this version is** — the name — and **What changed (optional)**.
+5. Save it.
 
-A name can be up to 50 characters. You can rename a version later, and change its
-description, without touching what it contains.
+PROCESIO takes the design as the draft has it right now, gives it the next free
+number, and records who saved it and when. Each row in the panel then shows the
+number, the name, the description, **CREATED BY** and **CREATED ON**, newest number
+first.
+
+A name can be up to 50 characters. The **edit** action on a row renames a version and
+changes its description; it never touches the design the version holds.
+
+<Callout type="info">
+  **Save the process before you look for Versions.** A process that has never been
+  saved has no versions panel, because there is no design to take a copy of yet.
+</Callout>
 
 <Callout type="info">
   **A process can hold up to 20 versions.** At 20, saving another one is refused
@@ -85,8 +97,11 @@ description, without touching what it contains.
 
 ## Make a version active [#set-active]
 
-In the versions panel, choose **Set active** on the version you want. The panel asks
-you to confirm, because this changes what production runs.
+In the versions panel, use the **set active** action on the row you want. The panel
+asks you to confirm first, because this changes what production runs. The panel also
+says so itself, above the list: *"Webhooks, schedules, forms, API calls and other
+processes run it. Flow changes run once you save them as a new version and set it
+active; process settings apply right away."*
 
 The switch applies to the **next** run, and it applies immediately. Runs that are
 already going are not touched: each one finishes on the version it started with, even
@@ -103,15 +118,19 @@ After that, every door into the process uses the new active version:
 None of them need changing, and none of them can be pointed at a different version.
 They all run whichever version is active.
 
+The process list shows the active version's number and name beside the process name,
+so you can see what each process is running without opening any of them.
+
 ## Run one version without making it active [#run-a-version]
 
-You can try a version out without making it active. When you start a run from the
-designer, you choose what to run: the **Draft**, or any version, with the active one
-marked in the list. Picking a version there runs that version once and leaves the
-active version alone.
+You can try a version out without making it active. The designer topbar has a **What
+to run:** picker next to **Run**, listing **Draft** and then every version, with the
+active one marked **Active**. Pick one and press **Run**: that version runs once, and
+the active version is left alone.
 
-When you open an older version you can read its design, and you cannot edit it. There
-is no **Save** on that screen. Use **Back to edit mode** to return to the draft.
+To read an older version's design, use **open in a new tab** on its row. The topbar of
+that tab reads **Version: v2 Country column**, and it has **no Save and no Validate**,
+because a version cannot be edited. **Back to edit mode** returns you to the draft.
 
 ## Every run says which version it ran [#which-version-ran]
 
@@ -125,8 +144,9 @@ details.
 
 ## Restore a version into the draft [#restore]
 
-**Restore** copies a version's design back over the draft. Use it when you want to go
-on working from an older design instead of the one in the draft.
+The **restore** action on a row copies that version's design back over the draft. Use
+it when you want to go on working from an older design instead of the one in the
+draft.
 
 Restore changes the draft and nothing else. The active version stays active, and
 production carries on undisturbed until you save a new version and make it active.
@@ -138,10 +158,11 @@ production carries on undisturbed until you save a new version and make it activ
 
 ## Delete a version [#delete-a-version]
 
-A version you no longer need can be deleted from the versions panel.
+A version you no longer need can be deleted with the **delete** action on its row.
 
-The **active version cannot be deleted**, so there is no way to leave a process with
-no version to run. To get rid of it, make another version active first.
+The **active version cannot be deleted**. Its row simply has no delete action, and no
+set-active action either, so there is no way to leave a process with no version to
+run. To get rid of it, make another version active first.
 
 Deleting does not renumber anything. If you delete v3, the next version you save is
 v4, and no later version ever reuses the number 3. So a gap in the numbers is not a
