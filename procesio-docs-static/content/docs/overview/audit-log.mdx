@@ -17,11 +17,11 @@ An event is written each time someone successfully does one of these operations:
 
 | Operation | Shown as | When |
 | --- | --- | --- |
-| **Create** | Created | A resource is created. People are shown as **Invited** when they are invited to the workspace. |
+| **Create** | Created | A resource is created. |
 | **Update** | Updated | A resource is saved with changes. |
 | **Toggle** | Activated / Deactivated | A resource is switched on or off. For a process version, the details show which version. |
 | **Restore** | Restored | A process is restored from one of its versions. The details show which version. |
-| **Delete** | Deleted | A resource is deleted. People are shown as **Removed** or **Revoked** when their access ends. |
+| **Delete** | Deleted | A resource is deleted. For an API key, the label reads **Revoked**. |
 | **Import** | Imported | A resource is written by an import. The event also says whether it was **Created** or **Overwritten**. |
 | **Export** | Exported | A resource, the rows of a Data Store, or the audit log itself is exported. |
 
@@ -85,9 +85,9 @@ The panel is titled **History:** followed by the name and type of the resource.
 Each item in the list shows:
 
 - the person's avatar or initials and their name, followed by a colored label with the operation and the date and time
-- below it, the part of the resource that changed (when there is one), and **via API key** when the change was made with an API key
+- below it, the part of the resource that changed (when there is one), and **via API key**, followed by the key name, when the change was made with an API key
 
-An import shows the label **Imported** and **Created** or **Overwritten** below it. A person whose account no longer exists is shown as **Deleted user**.
+An import shows the label **Imported** and **Created** or **Overwritten** below it.
 
 Times are shown in your own time zone. More events load as you scroll.
 
@@ -99,7 +99,7 @@ Click **Audit log** in the left menu, below **Users**.
 
 The page is shown to the people who can manage the users of the workspace. In practice these are the **Owner**, **Co-Owner** and **Admin** user types, the same people who see the **Users** page. See [User Permissions and Roles Management](/user-permissions-and-roles-management). It is not available in your personal workspace.
 
-An administrator of a master workspace can open the audit log of a sub-workspace, in the same way they manage its users.
+A master workspace has its own **Audit log** page. An administrator of a master workspace can also open the audit log of any sub-workspace: on the **Workspaces** page, open the row menu (**⋯**) of the sub-workspace and choose **View audit log**. It opens as a side panel with the same filters and the **Export CSV** button.
 
 ### Find events with the filters [#filters]
 
@@ -117,10 +117,10 @@ Four filters sit above the table. All of them combine, and they stay in place wh
 | Column | What it shows |
 | --- | --- |
 | **WHEN** | Date and time, in your time zone. |
-| **USER** | The person's name, or **Deleted user** if the account no longer exists. |
+| **USER** | The person's name. For a change made with an API key, the name of the person who owns it, with the key name in **DETAILS**. |
 | **OPERATION** | A colored label. The text is always shown too, so you never rely on color alone. |
 | **ENTITY** | The name of the resource, with its type under it. |
-| **DETAILS** | The part of the resource that changed, the process version, **via API key**, or the import result. |
+| **DETAILS** | The part of the resource that changed (for example the definition of a process, the attributes or columns of a data model, or the permissions of a user), the process version, **via API key**, or the import result. |
 
 Good to know about the **ENTITY** column:
 
@@ -136,7 +136,6 @@ The footer shows how many events match your filters. Use the page size selector 
 An import or export can touch many resources at once, and each one gets its own event. When an event belongs to a group like this, **DETAILS** offers an action:
 
 - **Show import** lists every event of that import.
-- **Show export** lists every event of that export.
 
 The action is shown only when the group has more than one event.
 
@@ -155,12 +154,10 @@ What to expect:
 
 - **One export covers at most 30 days and 1,000,000 events.** The dialog tells you the limits. To export a longer history, export several consecutive periods one after the other.
 - The file contains the events that match your filters (entity type, user and operation) in the chosen period.
-- If a period holds more events than one file can take, the export is refused with a message asking for a shorter period. You never get a file with missing rows.
-- If the period has no events, you get a file with only the header row. This is valid proof that nothing happened.
 - Times in the file are in UTC, so the file reads the same wherever it is opened. Operation and entity type names stay in English.
 - The file name is made from the workspace name and the period.
 
-The file has these columns: timestamp, user name, user id, authentication method, API key id, operation, entity type, entity name, entity id, zones, target user email and correlation id. Events that belong to the same import or export share the same correlation id.
+The file has one row per event and these columns: timestamp, user name, user id, authentication method, API key, operation, entity type, entity name, entity id, zones, target user email, correlation id and result. The result column holds the outcome for toggles (**Activated** or **Deactivated**) and imports (**Created** or **Overwritten**). Events that belong to the same import or export share the same correlation id.
 
 <Callout type="info">
 Exporting the audit log is itself recorded. After an export, a new **Exported** event for the **Audit log** appears in the list.
@@ -168,7 +165,7 @@ Exporting the audit log is itself recorded. After an export, a new **Exported** 
 
 ## Good to know [#good-to-know]
 
-- **API keys.** When a change is made with an API key, the event shows the user and **via API key**.
+- **API keys.** When a change is made with an API key, the event shows the person who owns the key, **via API key** and the key name.
 - **Sub-workspaces.** An event is recorded in the workspace where it happened. The creation and deletion of a sub-workspace are recorded in its parent workspace instead.
 - **Deleting a workspace** deletes its events.
 - **Read-only.** There is no way to change or hide an event, from either screen.
