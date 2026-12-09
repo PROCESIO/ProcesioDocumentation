@@ -19,7 +19,8 @@ An event is written each time someone successfully does one of these operations:
 | --- | --- | --- |
 | **Create** | Created | A resource is created. People are shown as **Invited** when they are invited to the workspace. |
 | **Update** | Updated | A resource is saved with changes. |
-| **Toggle** | Activated / Deactivated | A resource is switched on or off. |
+| **Toggle** | Activated / Deactivated | A resource is switched on or off. For a process version, the details show which version. |
+| **Restore** | Restored | A process is restored from one of its versions. The details show which version. |
 | **Delete** | Deleted | A resource is deleted. People are shown as **Removed** or **Revoked** when their access ends. |
 | **Import** | Imported | A resource is written by an import. The event also says whether it was **Created** or **Overwritten**. |
 | **Export** | Exported | A resource, the rows of a Data Store, or the audit log itself is exported. |
@@ -37,7 +38,7 @@ A few things are **not** recorded:
 - Launching a process or submitting a form. They do not change a resource.
 - Process runs and form submissions.
 - Changes to single rows of a Data Store. Importing or exporting rows from a CSV file is recorded, but only as "rows imported" or "rows exported".
-- Anything that happens in your **personal workspace**. The audit log, the **History** button and the **History** option are not shown there.
+- Anything that happens in your **personal workspace**. The audit log, the **View history** options are not shown there.
 - Operations that fail.
 
 <Callout type="info">
@@ -52,19 +53,17 @@ The History panel is a side panel on the right. It lists the events of one resou
 
 Where you find it depends on the resource:
 
-| Resource | From the list | From the editor |
-| --- | --- | --- |
-| Process | **History** in the row menu | **History** button in the Process Designer toolbar, next to **Save** |
-| Schedule | **History** in the row menu | — |
-| Webhook | **History** in the row menu | — |
-| Form | **History** in the row menu | **History** button in the Form Designer toolbar |
-| Document template | — | **History** button in the Document Designer toolbar |
-| Credential | **History** in the row menu | — |
-| Data model | **History** in the row menu | **History** button in the data model editor toolbar |
-| Data Store | **History** in the row menu | — |
-| API key | **History** button in the row | — |
+| Resource | Where to find it |
+| --- | --- |
+| Process | In the Process Designer, the **View history** icon in the toolbar on the right |
+| Credential | **View history** in the row menu (**⋯**) of the Credential Manager list |
+| Webhook | **View history** in the row menu of the Webhooks list |
+| Data Store | **View history** in the row menu of the Data Stores list |
+| Data model | **View history** in the row menu of the Data Models list |
+| Document template | **View history** in the row menu of the Document Designer list |
+| API key | **View history** button above the API keys table. It shows the events of all the API keys in the workspace. |
 
-In a row menu, **History** sits between **Duplicate** and **Delete**. Where a list has no **Duplicate** option, it sits just before **Delete**.
+![The View history icon in the toolbar of the Process Designer](/images/docs/audit-log/process-designer-view-history.png)
 
 The events of form applications and custom actions have no History panel. Find them on the Audit log page by filtering on the entity type.
 
@@ -75,10 +74,14 @@ At the top you can narrow the list with two filters:
 - **Operation:** All operations (default), or one operation, such as Updated or Deleted.
 - **Period:** Last 7 days, Last 30 days (default), Last 90 days, or a custom range.
 
+The panel is titled **History:** followed by the name and type of the resource.
+
+![The History panel of a data model, listing who did what and when](/images/docs/audit-log/history-panel.png)
+
 Each item in the list shows:
 
-- the person's avatar or initials and their name, followed by a colored label with the operation
-- below it, the part of the resource that changed (when there is one), the date and time, and **via API key** when the change was made with an API key
+- the person's avatar or initials and their name, followed by a colored label with the operation and the date and time
+- below it, the part of the resource that changed (when there is one), and **via API key** when the change was made with an API key
 
 An import shows the label **Imported** and **Created** or **Overwritten** below it. A person whose account no longer exists is shown as **Deleted user**.
 
@@ -87,6 +90,8 @@ Times are shown in your own time zone. More events load as you scroll.
 ## Open the Audit log page [#audit-log-page]
 
 Click **Audit log** in the left menu, below **Users**.
+
+![The Audit log page with its four filters, the events table and the Export CSV button](/images/docs/audit-log/audit-log-page.png)
 
 The page is shown to the people who can manage the users of the workspace. In practice these are the **Owner**, **Co-Owner** and **Admin** user types, the same people who see the **Users** page. See [User Permissions and Roles Management](/user-permissions-and-roles-management). It is not available in your personal workspace.
 
@@ -111,7 +116,7 @@ Four filters sit above the table. All of them combine, and they stay in place wh
 | **USER** | The person's name, or **Deleted user** if the account no longer exists. |
 | **OPERATION** | A colored label. The text is always shown too, so you never rely on color alone. |
 | **ENTITY** | The name of the resource, with its type under it. |
-| **DETAILS** | The part of the resource that changed, **via API key**, or the import result. |
+| **DETAILS** | The part of the resource that changed, the process version, **via API key**, or the import result. |
 
 Good to know about the **ENTITY** column:
 
@@ -120,7 +125,7 @@ Good to know about the **ENTITY** column:
 - A deleted resource appears as plain text with **deleted** under it.
 - For people, the column shows their email address and the type **User**.
 
-Use the page size selector at the bottom to show up to 100 rows per page.
+The footer shows how many events match your filters. Use the page size selector to show up to 100 rows per page.
 
 ### Follow one import or export [#import-export]
 
@@ -138,13 +143,15 @@ Use the export when you need the log as evidence or want to process it in a spre
 1. On the **Audit log** page, set the filters you need.
 2. Click **Export CSV**.
 3. In the dialog, choose the period. It starts from the period you set on the page.
-4. Confirm. The file downloads to your computer.
+4. Click **Export**. The file downloads to your computer.
+
+![The Export CSV dialog with the period selector](/images/docs/audit-log/audit-log-export-dialog.png)
 
 What to expect:
 
-- **One export covers at most 30 days.** The dialog does not accept a longer period and tells you why. To export a longer history, export several consecutive periods one after the other.
+- **One export covers at most 30 days and 1,000,000 events.** The dialog tells you the limits. To export a longer history, export several consecutive periods one after the other.
 - The file contains the events that match your filters (entity type, user and operation) in the chosen period.
-- If a period holds too many events for one file, the export is refused with a message asking for a shorter period. You never get a file with missing rows.
+- If a period holds more events than one file can take, the export is refused with a message asking for a shorter period. You never get a file with missing rows.
 - If the period has no events, you get a file with only the header row. This is valid proof that nothing happened.
 - Times in the file are in UTC, so the file reads the same wherever it is opened. Operation and entity type names stay in English.
 - The file name is made from the workspace name and the period.
