@@ -61,8 +61,8 @@ Where you find it depends on the resource:
 | Schedule | **View history** in the row menu of the Schedules list |
 | Webhook | **View history** in the row menu of the Webhooks list |
 | Data Store | **View history** in the row menu of the Data Stores list |
-| Data model | **View history** in the row menu of the Data Models list |
-| Document template | **View history** in the row menu of the Document Designer list |
+| Data model | **View history** in the row menu of the Data Models list. Inside a data model, **Actions** > **View history**. |
+| Document template | **View history** in the row menu of the Document Designer list. In the document editor, the **View history** icon in the toolbar on the right. |
 | API key | **View history** button above the API keys table. It shows the events of all the API keys in the workspace. |
 
 ![The View history icon in the toolbar of the Process Designer](/images/docs/audit-log/process-designer-view-history.png)
@@ -89,7 +89,7 @@ Each item in the list shows:
 
 An import shows the label **Imported** and **Created** or **Overwritten** below it.
 
-Times are shown in your own time zone. More events load as you scroll.
+Times are shown in your own time zone. The list shows the most recent events first. Select **Load more** at the end of the list to see older ones.
 
 ## Open the Audit log page [#audit-log-page]
 
@@ -136,6 +136,7 @@ The footer shows how many events match your filters. Use the page size selector 
 An import or export can touch many resources at once, and each one gets its own event. When an event belongs to a group like this, **DETAILS** offers an action:
 
 - **Show import** lists every event of that import.
+- **Show export** lists every event of that export.
 
 The action is shown only when the group has more than one event.
 
@@ -154,6 +155,7 @@ What to expect:
 
 - **One export covers at most 30 days and 1,000,000 events.** The dialog tells you the limits. To export a longer history, export several consecutive periods one after the other.
 - The file contains the events that match your filters (entity type, user and operation) in the chosen period.
+- If the period has no events, the page shows **No events match the filters.** and the export gives a file with only the header row.
 - Times in the file are in UTC, so the file reads the same wherever it is opened. Operation and entity type names stay in English.
 - The file name is made from the workspace name and the period.
 
