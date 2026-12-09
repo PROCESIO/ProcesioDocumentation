@@ -1,0 +1,163 @@
+---
+title: "Audit log"
+icon: "📜"
+description: "See who did what, on which resource and when: the History panel on a resource, the workspace Audit log page, filters, and CSV export."
+---
+
+The audit log keeps a record of the changes people make in a workspace. It answers three questions: **who** did something, **what** they did to **which resource**, and **when**.
+
+You can look at it in two places:
+
+- **History panel:** the events of one resource, for example one process or one credential.
+- **Audit log page:** the events of the whole workspace, including resources that were deleted. Workspace administrators can also export it to a CSV file.
+
+## What is recorded [#what-is-recorded]
+
+An event is written each time someone successfully does one of these operations:
+
+| Operation | Shown as | When |
+| --- | --- | --- |
+| **Create** | Created | A resource is created. People are shown as **Invited** when they are invited to the workspace. |
+| **Update** | Updated | A resource is saved with changes. |
+| **Toggle** | Activated / Deactivated | A resource is switched on or off. |
+| **Delete** | Deleted | A resource is deleted. People are shown as **Removed** or **Revoked** when their access ends. |
+| **Import** | Imported | A resource is written by an import. The event also says whether it was **Created** or **Overwritten**. |
+| **Export** | Exported | A resource, the rows of a Data Store, or the audit log itself is exported. |
+
+Events are recorded for these resources:
+
+- Processes, schedules and webhooks
+- Forms and document templates
+- Credentials, data models, Data Stores and custom actions
+- API keys
+- The workspace itself, its users, invitations and permissions
+
+A few things are **not** recorded:
+
+- Launching a process or submitting a form. They do not change a resource.
+- Process runs and form submissions.
+- Changes to single rows of a Data Store. Importing or exporting rows from a CSV file is recorded, but only as "rows imported" or "rows exported".
+- Anything that happens in your **personal workspace**. The audit log, the **History** button and the **History** option are not shown there.
+- Operations that fail.
+
+<Callout type="info">
+**The log never stores values.** An event says that a credential was updated, not what its old or new secret was. Where it helps, an event names the part of the resource that changed, for example the definition of a process. The log also never stores the contents of a Data Store table.
+</Callout>
+
+An event cannot be edited or removed. Events are kept for **90 days**, then deleted automatically. The History panel shows the retention period in its footer. If a resource is deleted, its events stay in the log until they expire.
+
+## Open the History panel of a resource [#history-panel]
+
+The History panel is a side panel on the right. It lists the events of one resource, newest first. Anyone who can see the resource can open its history.
+
+Where you find it depends on the resource:
+
+| Resource | From the list | From the editor |
+| --- | --- | --- |
+| Process | **History** in the row menu | **History** button in the Process Designer toolbar, next to **Save** |
+| Schedule | **History** in the row menu | — |
+| Webhook | **History** in the row menu | — |
+| Form | **History** in the row menu | **History** button in the Form Designer toolbar |
+| Document template | — | **History** button in the Document Designer toolbar |
+| Credential | **History** in the row menu | — |
+| Data model | **History** in the row menu | **History** button in the data model editor toolbar |
+| Data Store | **History** in the row menu | — |
+| API key | **History** button in the row | — |
+
+In a row menu, **History** sits between **Duplicate** and **Delete**. Where a list has no **Duplicate** option, it sits just before **Delete**.
+
+The events of form applications and custom actions have no History panel. Find them on the Audit log page by filtering on the entity type.
+
+### What the panel shows [#panel-contents]
+
+At the top you can narrow the list with two filters:
+
+- **Operation:** All operations (default), or one operation, such as Updated or Deleted.
+- **Period:** Last 7 days, Last 30 days (default), Last 90 days, or a custom range.
+
+Each item in the list shows:
+
+- the person's avatar or initials and their name, followed by a colored label with the operation
+- below it, the part of the resource that changed (when there is one), the date and time, and **via API key** when the change was made with an API key
+
+An import shows the label **Imported** and **Created** or **Overwritten** below it. A person whose account no longer exists is shown as **Deleted user**.
+
+Times are shown in your own time zone. More events load as you scroll.
+
+## Open the Audit log page [#audit-log-page]
+
+Click **Audit log** in the left menu, below **Users**.
+
+The page is shown to the people who can manage the users of the workspace. In practice these are the **Owner**, **Co-Owner** and **Admin** user types, the same people who see the **Users** page. See [User Permissions and Roles Management](/user-permissions-and-roles-management). It is not available in your personal workspace.
+
+An administrator of a master workspace can open the audit log of a sub-workspace, in the same way they manage its users.
+
+### Find events with the filters [#filters]
+
+Four filters sit above the table. All of them combine, and they stay in place when you change page.
+
+| Filter | Options |
+| --- | --- |
+| **Entity type** | All entity types (default), or one type of resource. |
+| **User** | All users (default), or one person. The list includes people who are no longer members of the workspace. |
+| **Operation** | All operations (default), or one operation. |
+| **Period** | Last 7 days, Last 30 days (default), Last 90 days, or a custom range. Periods longer than the retention period are not offered. |
+
+### Read the table [#table]
+
+| Column | What it shows |
+| --- | --- |
+| **WHEN** | Date and time, in your time zone. |
+| **USER** | The person's name, or **Deleted user** if the account no longer exists. |
+| **OPERATION** | A colored label. The text is always shown too, so you never rely on color alone. |
+| **ENTITY** | The name of the resource, with its type under it. |
+| **DETAILS** | The part of the resource that changed, **via API key**, or the import result. |
+
+Good to know about the **ENTITY** column:
+
+- The name is the one the resource had when the event happened, so a deleted or renamed resource stays readable.
+- If the resource still exists, its name is a link. Click it to open the resource. In the log of a sub-workspace opened from the master workspace, the link opens in a new browser tab that switches to that sub-workspace.
+- A deleted resource appears as plain text with **deleted** under it.
+- For people, the column shows their email address and the type **User**.
+
+Use the page size selector at the bottom to show up to 100 rows per page.
+
+### Follow one import or export [#import-export]
+
+An import or export can touch many resources at once, and each one gets its own event. When an event belongs to a group like this, **DETAILS** offers an action:
+
+- **Show import** lists every event of that import.
+- **Show export** lists every event of that export.
+
+The action is shown only when the group has more than one event.
+
+## Export the audit log to CSV [#export-csv]
+
+Use the export when you need the log as evidence or want to process it in a spreadsheet.
+
+1. On the **Audit log** page, set the filters you need.
+2. Click **Export CSV**.
+3. In the dialog, choose the period. It starts from the period you set on the page.
+4. Confirm. The file downloads to your computer.
+
+What to expect:
+
+- **One export covers at most 30 days.** The dialog does not accept a longer period and tells you why. To export a longer history, export several consecutive periods one after the other.
+- The file contains the events that match your filters (entity type, user and operation) in the chosen period.
+- If a period holds too many events for one file, the export is refused with a message asking for a shorter period. You never get a file with missing rows.
+- If the period has no events, you get a file with only the header row. This is valid proof that nothing happened.
+- Times in the file are in UTC, so the file reads the same wherever it is opened. Operation and entity type names stay in English.
+- The file name is made from the workspace name and the period.
+
+The file has these columns: timestamp, user name, user id, authentication method, API key id, operation, entity type, entity name, entity id, zones, target user email and correlation id. Events that belong to the same import or export share the same correlation id.
+
+<Callout type="info">
+Exporting the audit log is itself recorded. After an export, a new **Exported** event for the **Audit log** appears in the list.
+</Callout>
+
+## Good to know [#good-to-know]
+
+- **API keys.** When a change is made with an API key, the event shows the user and **via API key**.
+- **Sub-workspaces.** An event is recorded in the workspace where it happened. The creation and deletion of a sub-workspace are recorded in its parent workspace instead.
+- **Deleting a workspace** deletes its events.
+- **Read-only.** There is no way to change or hide an event, from either screen.
