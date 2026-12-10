@@ -1,0 +1,213 @@
+---
+title: "Process versions"
+icon: "🗂️"
+description: "Save a process's design as a numbered version, make one version active, and go on editing without changing what your webhooks, schedules and forms run."
+---
+
+A **version** is a saved copy of a process's design that never changes afterwards.
+One version at a time is **active**, and the active version is what every webhook,
+schedule, form, API call and parent process runs. Your editing happens somewhere
+else, in the **draft**, so you can rebuild a process that is in daily use without
+changing what it does today.
+
+Until you save a version and make it active, nothing about a process changes. A
+process with no versions runs its draft, exactly as processes have always done.
+
+![The Versions panel in the canvas sidebar. The active version is named at the top, above a search box and a New version button. Below them, v2 "Country column" carries edit, run, set active, restore, open and delete actions, while v1 "Before country column" is badged Active and has neither set active nor delete](/images/docs/process-versions/versions-panel.png)
+
+## Draft, version, active version [#three-words]
+
+| Word               | What it is                                                                                                             |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| **Draft**          | The process as you are editing it in the designer. **Save** in the designer writes the draft, and only the draft.      |
+| **Version**        | A copy of the draft's design, taken when you ask for one, with a number and a name. It never changes after that.       |
+| **Active version** | The one version that runs in production. Exactly one version can be active, and the draft can never be the active one. |
+
+Versions are numbered per process, in the order you create them: **v1**, **v2**,
+**v3**. You cannot choose the number. PROCESIO gives out the next one, and it never
+gives the same number twice.
+
+## A process with no versions behaves as before [#no-versions]
+
+If you never save a version, a process runs its draft. Save in the designer and the
+next run picks up what you saved, the way it always has. Nothing asks you to start
+using versions, and no process is converted for you.
+
+<Callout type="warn">
+  **Once a version is active, saving the draft stops changing what runs.** Your
+  schedule, your webhook and your form keep running the active version, however many
+  times you save. They pick up your work when you save a new version and make that
+  one active. There is no way back to "the draft is what runs": once a process has an
+  active version, one of its versions is always the one in production.
+</Callout>
+
+## An example: changing a process that is already running [#worked-example]
+
+You have a process that emails the finance team a summary of yesterday's invoices. A
+schedule starts it at 07:00. Finance asks for the supplier's country in the summary.
+
+1. **Save what is running now.** Open the versions panel and choose **New version**.
+   Call it something you will recognise in a month, for example
+   `Before country column`. It becomes **v1**.
+2. **Make v1 active.** From this moment the 07:00 schedule runs v1, and it will keep
+   running v1 until you say otherwise.
+3. **Edit the draft.** Add the lookup, change the email body, save as often as you
+   like. Tomorrow's 07:00 run still sends the old summary, because it runs v1.
+4. **Try your work out.** Run the draft yourself and read the email that comes out.
+   The schedule is not involved and nothing in production moved.
+5. **Put it live.** Save the draft as a version, call it `Country column`, and make
+   **v2** active. The next 07:00 run sends the new summary.
+6. **Something is wrong with the new summary?** Make **v1** active again. One click,
+   no editing, and the 07:00 run is back to what it was sending last week.
+
+Step 6 is the reason the feature exists. You choose the old version from a list, and
+you never have to undo your edits by hand while the schedule waits.
+
+## Save the draft as a version [#save-a-version]
+
+1. Open the process in the **Process Designer**.
+2. Open **Versions** in the canvas sidebar. Its label carries the active version, so
+   you can read which one is live without opening it.
+3. Choose **New version**.
+4. Give it a **Name**, and a **Description** if it helps. The name is required.
+5. Choose **Save version**.
+
+![The New version form inside the Versions panel, with Name filled in as "Country column" and Description as "Adds the supplier country to the summary"](/images/docs/process-versions/new-version.png)
+
+PROCESIO takes the design as the draft has it right now, gives it the next free
+number, and records who saved it and when. Each row in the panel then shows the
+number, the name, the description, **CREATED BY** and **CREATED ON**, newest number
+first.
+
+A name can be up to 50 characters. The **edit** action on a row renames a version and
+changes its description; it never touches the design the version holds.
+
+<Callout type="warn">
+  **Only a valid process can be saved as a version.** If the design still has errors,
+  **Save version** stays greyed out. Run **Validate**, fix what it reports, save the
+  process, and the button comes back.
+</Callout>
+
+<Callout type="info">
+  **Save the process before you look for Versions.** A process that has never been
+  saved has no versions panel, because there is no design to take a copy of yet.
+</Callout>
+
+<Callout type="info">
+  **A process can hold up to 20 versions.** At 20, saving another one is refused
+  until you delete one you no longer need. Keep the ones that mean something: the one
+  in production, the one before it, and the one you may have to go back to. Clear out
+  the rest.
+</Callout>
+
+## Make a version active [#set-active]
+
+In the versions panel, use the **set active** action on the row you want. The panel
+asks you to confirm first, because this changes what production runs. The panel also
+says so itself, above the list: *"Webhooks, schedules, forms, API calls and other
+processes run it. Flow changes run once you save them as a new version and set it
+active; process settings apply right away."*
+
+![The confirmation asked before a version is made active. It names the version — Set v1 "Before country column" active? — and warns that webhooks, schedules, forms, sub-process calls and API calls will run this version in place of the saved process](/images/docs/process-versions/set-active.png)
+
+The switch applies to the **next** run, and it applies immediately. Runs that are
+already going are not touched: each one finishes on the version it started with, even
+if you make a different version active a second later.
+
+After that, every door into the process uses the new active version:
+
+- a [webhook](/webhooks) that starts it;
+- a [schedule](/schedules) that starts it;
+- a form with a [Trigger process](/trigger-process) event on it;
+- a parent process that starts it with [Call Subprocess](/how-to/call-subprocess);
+- anything calling it [with an API key](/running-a-process-with-api-keys).
+
+None of them need changing, and none of them can be pointed at a different version.
+They all run whichever version is active.
+
+The process list shows the active version's number and name beside the process name,
+so you can see what each process is running without opening any of them.
+
+## Run one version without making it active [#run-a-version]
+
+You can try a version out without making it active. The designer topbar has a **What
+to run:** picker next to **Run**, listing **Draft** and then every version, with the
+active one marked **Active**. Pick one and press **Run**: that version runs once, and
+the active version is left alone.
+
+![The run picker open in the designer topbar, listing Draft, then v2 "Country column", then v1 "Before country column" marked Active with a tick](/images/docs/process-versions/what-to-run.png)
+
+To read an older version's design, use **open in a new tab** on its row. The topbar of
+that tab reads **Version: v2 Country column**, and it has **no Save and no Validate**,
+because a version cannot be edited. **Back to edit mode** returns you to the draft.
+
+![The topbar while a version is open for reading. Under the process name it reads Version: v2 Country column, and the buttons are Back to edit mode and Run](/images/docs/process-versions/version-read-only.png)
+
+## Every run says which version it ran [#which-version-ran]
+
+A run records the version it ran, and the record stays with it when the run moves
+from **Recent** to **History**. Months later you can still open a run and see that it
+was v2 that produced that output, which is the answer you want when a customer asks
+what happened on a particular morning.
+
+See [Process runs and history](/running-a-process) for the run lists and a run's
+details.
+
+## Restore a version into the draft [#restore]
+
+The **restore** action on a row copies that version's design back over the draft. Use
+it when you want to go on working from an older design instead of the one in the
+draft.
+
+Restore changes the draft and nothing else. The active version stays active, and
+production carries on undisturbed until you save a new version and make it active.
+
+<Callout type="error">
+  **Restore overwrites the draft, and that cannot be undone.** If the draft holds work
+  you still want, save it as a version first, then restore.
+</Callout>
+
+## Delete a version [#delete-a-version]
+
+A version you no longer need can be deleted with the **delete** action on its row.
+
+The **active version cannot be deleted**. Its row simply has no delete action, and no
+set-active action either, so there is no way to leave a process with no version to
+run. To get rid of it, make another version active first.
+
+Deleting does not renumber anything. If you delete v3, the next version you save is
+v4, and no later version ever reuses the number 3. So a gap in the numbers is not a
+problem; it means a version was there and is gone.
+
+## What a version does not contain [#not-versioned]
+
+A version holds the process **design**: its actions, how each one is configured, and
+how they are connected. It also holds the process
+[timeout](/process-settings#timeout), because a version you put live as a stopgap may
+need a different one.
+
+Everything else belongs to the process itself, not to any version, so it applies
+whichever version is active:
+
+| This is not in a version                      | So it works like this                                                                                            |
+| --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| The process **title** and **description**     | Rename the process and every version is the renamed process. Old versions do not keep the old title.             |
+| Whether the process is **enabled**            | Disable the process and nothing runs, whatever is active. Enable it and the active version runs.                 |
+| The [data retention](/data-retention) setting | Change it and it applies to the next run of any version, including versions saved long before.                   |
+| The [webhooks](/webhooks) bound to it         | Assign or remove a webhook and it takes effect as soon as you save, for the active version.                      |
+| The [schedules](/schedules) bound to it       | Change a schedule's time and the new time applies at once, and the run it starts is a run of the active version. |
+
+<Callout type="warn">
+  **A webhook you add is live before the active version knows about it.** Assigning a
+  webhook adds a variable to the **draft** to receive its payload. The webhook starts
+  working as soon as you save, and what it starts is the active version, which does
+  not have that variable yet. So the run begins without the payload. Save a new
+  version, make it active, and the two match again.
+</Callout>
+
+## Related [#related]
+
+- [Process runs and history](/running-a-process) — the run lists, and restoring a process from a run.
+- [Process settings](/process-settings) — the title, description and timeout.
+- [Data retention](/data-retention) — a setting that is not part of a version.
+- [Process Designer basics](/process-designer-basics) — the canvas and the topbar.
