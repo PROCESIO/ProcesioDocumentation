@@ -1,0 +1,87 @@
+---
+title: "PROCESIO v2.0.9 (2026)"
+description: "This release adds the Audit log, process versions and Execute Query to File, plus security hardening and fixes for forms, Data Models and the engine."
+---
+
+# Release Notes — New Features and Improvements
+
+This release adds the **Audit log**, which records who changed what in a workspace, and **process versions**, which let you keep editing a process without changing what your webhooks, schedules and forms run. It also adds **Execute Query to File** for reports of any size, hardens how PROCESIO generates tokens and keys, and fixes issues in forms, Data Models and the engine. It was released on [RELEASE DATE].
+
+## New Features
+
+### Audit log
+
+PROCESIO now keeps a record of the changes people make in a workspace: **who** did something, **what** they did to **which resource**, and **when**. You can read it in two places:
+
+* **History panel:** the events of one resource, opened from the View history icon in the Process Designer or from the row menu of a form, a Data Model, a credential and other resources.
+* **Audit log page:** the events of the whole workspace, including resources that were deleted, with filters on resource type, user and operation. Workspace Owners and Admins find it in the sidebar.
+
+Events are recorded for processes, schedules and webhooks, forms and document templates, credentials, Data Models, Data Stores, custom actions, API keys, and for the workspace itself, its users, invitations and permissions. An event can't be changed or hidden.
+
+On the Audit log page, **Export CSV** downloads the events of a period you choose, up to 30 days and 1,000,000 events at a time, with times in UTC. Exporting the audit log is itself recorded.
+
+![The Audit log page with its filters and the table of events](/images/docs/audit-log/audit-log-page.png)
+
+Read more in the documentation: [Audit log](/audit-log)
+
+### Process versions
+
+A process can now have **versions**. A version is a saved copy of a process's design that never changes afterwards. One version at a time is the **active version**, and the active version is what every webhook, schedule, form, API call and parent process runs. Your edits go to the **draft**, so you can rebuild a process that is in daily use without changing what it does today.
+
+* **Save** a version from the draft, and make any version active when you are ready.
+* **Run a version** without making it active, to try a change first.
+* **Restore** a version into the draft, **duplicate** a process from a version, and **export and import** the versions of a process.
+* Every run records the version it ran, and the record stays in the run history.
+* A process with no versions behaves exactly as before.
+
+Read more in the documentation: [Process versions](/process-versions)
+
+### Execute Query to File
+
+The new **Execute Query to File** action runs a `SELECT` on your SQL Server or MySQL database and writes the rows straight into an **XLSX** or **CSV** file, without loading them into the process first. Use it for reports that were too big for **Execute Query** followed by **Export To XLSX**: it handles hundreds of thousands of rows without running out of memory.
+
+Read more in the documentation: [Execute Query to File](/how-to/execute-query-to-file)
+
+## Bug Fixes and Improvements
+
+### Security
+
+* **Activation, password-reset and API key values** are now generated with a cryptographically secure random generator.
+* **A form submission can no longer replace its form.** A submission keeps the definition of the form it was sent from, so a submitted request can't change the events or JavaScript that run on the next step.
+* **Names and titles are no longer run as HTML.** A process title or an entity name that contains HTML is shown as text in the Process Designer and in delete dialogs.
+
+### Forms and Data Stores
+
+* **Event conditions with groups** now work on published forms. A condition inside a group takes part in the check, so an event runs only when its conditions say it should.
+* **Primary key:** in the Data Store mapper of a form event, the primary key of a Data Store is marked with an asterisk.
+* **Form Application API:** creating a form application without an image no longer fails with a database error.
+
+### Process Designer and Data Models
+
+* **Data Model attributes:** when you save a change to an existing attribute, the side panel stays open until you answer the "Save changes?" confirmation.
+* **SQL actions and Query Store:** the **Parameters** tooltip now includes an example of how to use a parameter.
+
+### Processes and the engine
+
+* **An instance that keeps crashing** a process-execution pod is now stopped and closed with an error. Before, the same instance was delivered to one pod after another and interrupted the other runs on them.
+
+### Workspaces
+
+* **Joining a workspace** by invitation now updates the workspace list in your other open tabs without a refresh.
+
+## Summary
+
+**New features**
+
+* The **Audit log**: History panel, workspace Audit log page and CSV export
+* **Process versions**: draft, saved versions and an active version
+* **Execute Query to File**: stream a query result into an XLSX or CSV file
+
+**Bug fixes and improvements**
+
+* Activation, reset and API key values use a secure random generator
+* A form submission keeps its form's definition, and process titles are no longer run as HTML
+* Grouped event conditions work on published forms
+* A crashing instance no longer takes down other runs
+
+We will continue improving the PROCESIO experience based on your feedback. Share yours on our [Discord channel](https://discord.com/invite/cebukgjefv).
