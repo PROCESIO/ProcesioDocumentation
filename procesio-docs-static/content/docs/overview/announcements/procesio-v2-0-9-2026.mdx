@@ -46,7 +46,7 @@ Read more in the documentation: [Execute Query to File](/how-to/execute-query-to
 
 ### Security
 
-* **Activation, password-reset and API key values** are now generated with a cryptographically secure random generator.
+* **Activation links, password-reset links and API keys** are now harder to guess.
 * **A form submission can no longer replace its form.** A submission keeps the definition of the form it was sent from, so a submitted request can't change the events or JavaScript that run on the next step.
 * **Names and titles are no longer run as HTML.** A process title or an entity name that contains HTML is shown as text in the Process Designer and in delete dialogs.
 
@@ -63,7 +63,7 @@ Read more in the documentation: [Execute Query to File](/how-to/execute-query-to
 
 ### Processes and the engine
 
-* **An instance that keeps crashing** a process-execution pod is now stopped and closed with an error. Before, the same instance was delivered to one pod after another and interrupted the other runs on them.
+* **A run that keeps failing** because it uses too much memory is now stopped and ends with an error. Before, it was retried again and again and could interrupt other runs.
 
 ### Workspaces
 
@@ -79,9 +79,9 @@ Read more in the documentation: [Execute Query to File](/how-to/execute-query-to
 
 **Bug fixes and improvements**
 
-* Activation, reset and API key values use a secure random generator
+* Activation links, password-reset links and API keys are harder to guess
 * A form submission keeps its form's definition, and process titles are no longer run as HTML
 * Grouped event conditions work on published forms
-* A crashing instance no longer takes down other runs
+* A run that keeps failing no longer interrupts other runs
 
 We will continue improving the PROCESIO experience based on your feedback. Share yours on our [Discord channel](https://discord.com/invite/cebukgjefv).
