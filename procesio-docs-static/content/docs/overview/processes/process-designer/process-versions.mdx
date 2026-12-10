@@ -13,10 +13,7 @@ changing what it does today.
 Until you save a version and make it active, nothing about a process changes. A
 process with no versions runs its draft, exactly as processes have always done.
 
-<Callout type="info">
-  **The pictures for these screens are not in yet.** The steps below are written
-  against the designer as it stands, and screenshots follow in a later update.
-</Callout>
+![The Versions panel in the canvas sidebar. The active version is named at the top, above a search box and a New version button. Below them, v2 "Country column" carries edit, run, set active, restore, open and delete actions, while v1 "Before country column" is badged Active and has neither set active nor delete](/images/docs/process-versions/versions-panel.png)
 
 ## Draft, version, active version [#three-words]
 
@@ -72,8 +69,10 @@ you never have to undo your edits by hand while the schedule waits.
 2. Open **Versions** in the canvas sidebar. Its label carries the active version, so
    you can read which one is live without opening it.
 3. Choose **New version**.
-4. Fill in **What this version is** — the name — and **What changed (optional)**.
-5. Save it.
+4. Give it a **Name**, and a **Description** if it helps. The name is required.
+5. Choose **Save version**.
+
+![The New version form inside the Versions panel, with Name filled in as "Country column" and Description as "Adds the supplier country to the summary"](/images/docs/process-versions/new-version.png)
 
 PROCESIO takes the design as the draft has it right now, gives it the next free
 number, and records who saved it and when. Each row in the panel then shows the
@@ -82,6 +81,12 @@ first.
 
 A name can be up to 50 characters. The **edit** action on a row renames a version and
 changes its description; it never touches the design the version holds.
+
+<Callout type="warn">
+  **Only a valid process can be saved as a version.** If the design still has errors,
+  **Save version** stays greyed out. Run **Validate**, fix what it reports, save the
+  process, and the button comes back.
+</Callout>
 
 <Callout type="info">
   **Save the process before you look for Versions.** A process that has never been
@@ -102,6 +107,8 @@ asks you to confirm first, because this changes what production runs. The panel 
 says so itself, above the list: *"Webhooks, schedules, forms, API calls and other
 processes run it. Flow changes run once you save them as a new version and set it
 active; process settings apply right away."*
+
+![The confirmation asked before a version is made active. It names the version — Set v1 "Before country column" active? — and warns that webhooks, schedules, forms, sub-process calls and API calls will run this version in place of the saved process](/images/docs/process-versions/set-active.png)
 
 The switch applies to the **next** run, and it applies immediately. Runs that are
 already going are not touched: each one finishes on the version it started with, even
@@ -128,9 +135,13 @@ to run:** picker next to **Run**, listing **Draft** and then every version, with
 active one marked **Active**. Pick one and press **Run**: that version runs once, and
 the active version is left alone.
 
+![The run picker open in the designer topbar, listing Draft, then v2 "Country column", then v1 "Before country column" marked Active with a tick](/images/docs/process-versions/what-to-run.png)
+
 To read an older version's design, use **open in a new tab** on its row. The topbar of
 that tab reads **Version: v2 Country column**, and it has **no Save and no Validate**,
 because a version cannot be edited. **Back to edit mode** returns you to the draft.
+
+![The topbar while a version is open for reading. Under the process name it reads Version: v2 Country column, and the buttons are Back to edit mode and Run](/images/docs/process-versions/version-read-only.png)
 
 ## Every run says which version it ran [#which-version-ran]
 
