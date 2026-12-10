@@ -91,7 +91,7 @@ If you want to keep an action in the process but stop it from running, you can d
 
 **Step 2**. The action is shown faded on the canvas. Right-click it and select "Toggle disabled state" again to switch it back on.
 
-**Step 3**. Save the process, so that the next run picks up the change.
+**Step 3**. Save the process. If the process has no active version, the next run picks up the change. If it has one, runs keep using the active version, so save a new version and make it active to use the change.
 
 <Callout type="info">
 A disabled action is skipped on every path it sits on, including the Error path of another action. The variables it would have written keep the values they had before, and in the process instance view the action is greyed out and marked as "skipped".
