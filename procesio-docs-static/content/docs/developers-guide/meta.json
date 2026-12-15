@@ -3,6 +3,7 @@
   "icon": "🛠️",
   "root": true,
   "pages": [
+    "procesio-mcp-server",
     "onprem-agent-v1-0-3",
     "procesio-api-documentation",
     "procesio-sdk-integrating-with-procesio",
