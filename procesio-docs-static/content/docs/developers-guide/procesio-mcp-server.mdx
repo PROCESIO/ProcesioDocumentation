@@ -45,29 +45,44 @@ That is all. There is no plugin to download and no key to generate — the conne
 
 ### 1. Add the connector
 
-In Claude, open **Settings → Connectors**, then choose **Add custom connector**.
+In Claude, open **Settings → Connectors** and choose **Add custom connector**. Paste the server URL and click **Continue**:
 
-Fill in:
+```text
+https://mcp.procesio.app/mcp
+```
 
-- **Name:** `PROCESIO`
-- **Remote MCP server URL:**
-  ```text
-  https://mcp.procesio.app/mcp
-  ```
+![Adding the PROCESIO custom connector in Claude](/images/docs/mcp/01-add-connector.png)
 
-Save. The connector appears in your list, not yet connected.
+### 2. Name it and choose the OAuth client
 
-### 2. Sign in with PROCESIO
+Give the connector a **Name** (for example `PROCESIO`). Claude detects that the server uses **OAuth**. Under **OAuth client**, choose **Your own OAuth client** and enter the PROCESIO client id:
+
+- in **Claude** — `mcp-claude`
+- in **ChatGPT** — `mcp-chatgpt`
+
+Leave **Client secret** empty, then click **Add**. The connector appears in your list, not yet connected.
+
+![Choosing the OAuth client and entering mcp-claude](/images/docs/mcp/02-oauth-client.png)
+
+### 3. Sign in with PROCESIO
 
 Click **Connect** on the PROCESIO connector. A PROCESIO sign-in page opens in your browser.
 
-Sign in the same way you sign in to the app — with your email and password, or with Google, GitHub or Microsoft if that is how your account is set up. You are signing in to **PROCESIO**, not handing any password to the assistant: the assistant never sees your credentials.
+Sign in the same way you sign in to the app — with your email and password, or with Google, MS Azure or GitHub if that is how your account is set up. You are signing in to **PROCESIO**, not handing any password to the assistant: the assistant never sees your credentials.
 
-### 3. Approve access
+![The PROCESIO sign-in page](/images/docs/mcp/03-sign-in.png)
 
-After you sign in, PROCESIO shows a consent screen that lists what the assistant will be allowed to do on your behalf. Review it and approve. You are returned to Claude, and the connector now shows as connected.
+### 4. Approve access
 
-### 4. Choose your workspace
+After you sign in, PROCESIO shows a consent screen that lists what the assistant will be allowed to do on your behalf — work in PROCESIO on your behalf with your permissions, plus your email and profile. Review it and click **Yes**. You are returned to Claude, and the connector now shows as connected.
+
+![The PROCESIO consent screen](/images/docs/mcp/04-consent.png)
+
+### 5. Choose your workspace
+
+Back in Claude, the connector shows as **Connected**, with the PROCESIO tools available to the assistant.
+
+![The PROCESIO connector shown as Connected in Claude](/images/docs/mcp/05-connected.png)
 
 If your account has more than one workspace, tell the assistant which one to work in — for example, *"work in my 'Marketing' workspace"*. Everything it does happens in that workspace until you tell it to switch. You can ask *"which workspaces can I use?"* at any time to see the list.
 
@@ -86,7 +101,7 @@ or
 ChatGPT uses the same PROCESIO connector, on the ChatGPT plans that allow custom connectors.
 
 1. In ChatGPT, open **Settings → Connectors** and choose to add a connector (custom / MCP server).
-2. Give it a name — `PROCESIO` — and the **MCP server URL** `https://mcp.procesio.app/mcp`.
+2. Give it a name — `PROCESIO` — and the **MCP server URL** `https://mcp.procesio.app/mcp`. If ChatGPT asks for an OAuth client id, use `mcp-chatgpt`.
 3. When prompted, **sign in with PROCESIO** and approve access — the same PROCESIO sign-in and consent screen as above.
 4. Tell ChatGPT which workspace to use, just as you would Claude.
 
@@ -99,7 +114,7 @@ Availability and the exact menu wording depend on your ChatGPT plan and version;
 The PROCESIO MCP Server is a standard **remote MCP server over HTTP with OAuth**, so any MCP client that supports remote servers and OAuth sign-in can use it — not only Claude or ChatGPT. The two things a client needs are:
 
 - the server URL — `https://mcp.procesio.app/mcp`
-- the ability to open a browser for the OAuth sign-in (the client registers itself automatically; you do not create a client ID by hand).
+- the ability to open a browser for the OAuth sign-in. If the client asks for an OAuth **client id**, PROCESIO's are `mcp-claude` (Claude) and `mcp-chatgpt` (ChatGPT); some clients register themselves and need none.
 
 Add the server in your client's connector or MCP settings using that URL, then complete the PROCESIO sign-in when the browser opens. The sign-in and workspace behaviour are the same as with Claude.
 
