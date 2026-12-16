@@ -60,7 +60,7 @@ Give the connector a **Name** (for example `PROCESIO`). Claude detects that the 
 - in **Claude** — `mcp-claude`
 - in **ChatGPT** — `mcp-chatgpt`
 
-Leave **Client secret** empty, then click **Add**. The connector appears in your list, not yet connected.
+This step is **required** — PROCESIO uses pre-registered OAuth clients, so without the matching client id the connection will not complete. Leave **Client secret** empty, then click **Add**. The connector appears in your list, not yet connected.
 
 ![Choosing the OAuth client and entering mcp-claude](/images/docs/mcp/02-oauth-client.png)
 
@@ -101,7 +101,7 @@ or
 ChatGPT uses the same PROCESIO connector, on the ChatGPT plans that allow custom connectors.
 
 1. In ChatGPT, open **Settings → Connectors** and choose to add a connector (custom / MCP server).
-2. Give it a name — `PROCESIO` — and the **MCP server URL** `https://mcp.procesio.app/mcp`. If ChatGPT asks for an OAuth client id, use `mcp-chatgpt`.
+2. Give it a name — `PROCESIO` — and the **MCP server URL** `https://mcp.procesio.app/mcp`. ChatGPT needs the same kind of client id — set the OAuth client id to `mcp-chatgpt`.
 3. When prompted, **sign in with PROCESIO** and approve access — the same PROCESIO sign-in and consent screen as above.
 4. Tell ChatGPT which workspace to use, just as you would Claude.
 
