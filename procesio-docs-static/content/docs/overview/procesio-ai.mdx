@@ -1,0 +1,119 @@
+---
+title: "PROCESIO AI"
+icon: "🤖"
+description: "PROCESIO AI is an assistant in your Dashboard that can answer questions about your workspace, and build or run processes, forms and Data Stores for you, in Chat or Autonomous mode."
+---
+
+<Callout type="info">
+  Behaviours in this guide were verified in December 2026. PROCESIO AI is a new area of the product, so some details may change as it develops.
+</Callout>
+
+## What PROCESIO AI does [#what-it-does]
+
+**PROCESIO AI** is an assistant built into PROCESIO. You describe what you want in plain language, and it works with the real things in your workspace — processes, forms, Data Stores, schedules, webhooks and more — to answer questions or get it done.
+
+![The PROCESIO AI card on the Dashboard, with the prompt box, mode toggle and Try an example](/images/docs/procesio-ai/dashboard-card.png)
+
+*On the Dashboard, PROCESIO AI appears inline as a card.*
+
+It works in two modes:
+
+| You want to…                                                                 | Use            |
+| ------------------------------------------------------------------------------ | -------------- |
+| Have a back-and-forth conversation, see what it proposes, and stay in control of each step | **Chat**       |
+| Describe a goal and let the assistant work through the steps on its own        | **Autonomous** |
+
+Whichever mode you use, PROCESIO AI only ever reads and changes the **workspace you currently have open**. If you want it to work in a different workspace, [switch workspace](/dashboard#workspace-switch) first.
+
+<Callout type="warn">
+  PROCESIO AI changes real things in your workspace — it can create and edit processes, forms and data. Review what it proposes, especially the first few times you use it, the same way you would review a change a new teammate made.
+</Callout>
+
+## Before you start [#before-you-start]
+
+PROCESIO AI needs to be switched on for your workspace and for your own account before you can use it.
+
+1. **An AI Configuration credential for the workspace.** This is the same kind of credential used by the [AI Decisional](/how-to/ai-decisional) action — a credential of type **AI (OpenAI Compatible)**, holding the AI provider's URL and API key. Someone with rights to manage credentials in the workspace (usually an Owner or Co-Owner) creates it once, from **Credential Manager → Create credential**.
+2. **Your own AI access.** Open **Settings** (the gear icon next to the prompt box) and click **Generate a new key**. This is a one-time, one-click step per account — you don't need to enter or copy any key yourself.
+
+![AI assistant settings, with your personal access key and the workspace's AI model credential](/images/docs/procesio-ai/settings.png)
+
+*Settings: your own PROCESIO access above, the workspace's shared AI model credential below.*
+
+Until both of these are in place, PROCESIO AI cannot answer. If you send a message and nothing happens, see [Troubleshooting](#troubleshooting).
+
+## Opening PROCESIO AI [#opening]
+
+PROCESIO AI is never more than a click away:
+
+- On the **Dashboard**, it's already there as a card (see the screenshot above).
+- On **every other page**, click the PROCESIO AI icon in the top bar to open it as a panel alongside whatever you're working on.
+
+![The PROCESIO AI panel opened from the top bar while browsing Data Stores](/images/docs/procesio-ai/panel-from-any-page.png)
+
+*Opened from the top bar, PROCESIO AI slides in next to the page you're already on.*
+
+From either place you can:
+
+- Start a **New chat** (the **+**), or reopen a conversation from **Chats** (the clock icon; your recent conversations with the assistant).
+- Open **Settings** (the gear) to turn on your own AI access (see [Before you start](#before-you-start)).
+- **Close** the panel (the **×**) to go back to what you were doing. Nothing you asked the assistant to do is undone when you close it.
+
+Type what you want in the box (*"What should happen, and when?"*), choose **Chat** or **Autonomous**, and click **Send** (or, in Autonomous, **Start**).
+
+### Try an example [#examples]
+
+If you're not sure where to start, open **Try an example** for a set of ready-made prompts grouped by common use cases, such as email and documents, sales and CRM, or forms and approvals. Running an example works exactly like typing your own request — it will create and run things in your open workspace.
+
+![Try an example filtered to the Your workspace category](/images/docs/procesio-ai/try-an-example.png)
+
+*Filter the examples by category, or search them, to find one close to what you need.*
+
+## Chat mode [#chat]
+
+In **Chat**, you have a conversation with the assistant. Ask it a question about your workspace, or ask it to build or change something — a process, a form, a Data Store, and so on.
+
+- For most requests, the assistant acts directly: it builds or changes what you asked for and tells you what it did.
+- **Deleting something always needs a separate confirmation.** If a request would delete a process, a form, a Data Store or similar, the assistant stops and asks you to confirm before anything is removed — even if your original message already said it was fine to delete it.
+- While the assistant is working, click **Stop** to cancel it. Anything it already created up to that point stays — stopping doesn't undo earlier steps in the same conversation.
+- Continue the conversation to refine what it built, ask follow-up questions, or start something new with **New chat**.
+
+![A Chat conversation asking what Data Stores exist in the workspace, with the assistant's answer](/images/docs/procesio-ai/chat-conversation.png)
+
+*The assistant answers directly from the real resources in your workspace.*
+
+## Autonomous mode [#autonomous]
+
+In **Autonomous**, you describe a goal instead of a single request, and the assistant works through however many steps it takes to reach it, without asking you to confirm each one.
+
+- Click **Start** to begin. The run is labelled **Running** while it works, and finishes as **Completed**, with a short report of what it did.
+- The same confirmation rule as Chat applies: if a step would delete something, the run pauses as **Needs approval** instead of deleting it.
+- You can send a follow-up message while a run is in progress — it's queued and answered once the assistant is free, rather than changing the run that's already under way.
+- Click **Stop** to cancel a run. It shows as **Stopped**; anything already built or changed up to that point is not undone.
+
+![A completed Autonomous run listing each Data Store with its row count](/images/docs/procesio-ai/autonomous-completed.png)
+
+*A completed run reports back with the real result, not just a summary.*
+
+Because it works unattended, give Autonomous a clear, specific goal, and check what it built afterwards — the same way you'd review Chat's work, just after the fact instead of step by step.
+
+## What PROCESIO AI can work with [#scope]
+
+PROCESIO AI can read and act on the resources in your open workspace, including processes, forms, Data Stores, credentials, schedules and webhooks. What it is able to build, read or change can grow over time as the feature develops — if it tells you it can't do something yet, that's current, not necessarily permanent.
+
+It always stays inside the guardrails of the rest of PROCESIO: for example, it can't do anything your own account doesn't have permission to do, and it can't bypass the confirmation step for deleting something (see [Chat mode](#chat)).
+
+## Troubleshooting [#troubleshooting]
+
+| What you see                                                        | What to do                                                                                                                   |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Your message or goal never finishes, with no error                   | Check [Before you start](#before-you-start): the workspace needs an AI Configuration credential, and your own account needs AI access turned on in **Settings**. Ask your workspace admin if you're not sure whether this has been set up. |
+| The assistant won't delete something even though you told it to      | This is expected — deleting always needs a separate confirmation. Confirm when it asks, rather than approving it inside your original request. |
+| The assistant can't see or act on something you expected             | Make sure you're in the right workspace — PROCESIO AI only works in the workspace you currently have open. [Switch workspace](/dashboard#workspace-switch) and try again. |
+| The assistant says it can't do something                             | Not every PROCESIO feature is covered yet. Try the equivalent action directly in the product, or ask again — coverage grows over time. |
+
+## Related pages [#related]
+
+- [Dashboard](/dashboard) — where the PROCESIO AI button lives.
+- [AI Decisional](/how-to/ai-decisional) — a process action that uses the same AI Configuration credential.
+- [Processes](/processes), [Data Store](/data-store) and [Forms & Tasks Designer](/forms-tasks-designer) — the resources PROCESIO AI builds and changes.
