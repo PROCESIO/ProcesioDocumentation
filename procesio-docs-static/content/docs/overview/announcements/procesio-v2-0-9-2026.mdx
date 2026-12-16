@@ -1,13 +1,43 @@
 ---
 title: "PROCESIO v2.0.9 (2026)"
-description: "This release adds the Audit log, process versions and Execute Query to File, plus security hardening and fixes for forms, Data Models and the engine."
+description: "This release adds PROCESIO AI, the PROCESIO MCP Server, the Audit log, process versions and Execute Query to File, plus security hardening and fixes for forms, Data Models and the engine."
 ---
 
 # Release Notes — New Features and Improvements
 
-This release adds the **Audit log**, which records who changed what in a workspace, and **process versions**, which let you keep editing a process without changing what your webhooks, schedules and forms run. It also adds **Execute Query to File** for reports of any size, hardens how PROCESIO generates tokens and keys, and fixes issues in forms, Data Models and the engine. It was released on [RELEASE DATE].
+This release adds **PROCESIO AI**, an assistant inside PROCESIO that answers questions about your workspace and builds or runs things in it for you, and the **PROCESIO MCP Server**, which connects an AI assistant such as Claude to your workspace. It also adds the **Audit log**, which records who changed what in a workspace, and **process versions**, which let you keep editing a process without changing what your webhooks, schedules and forms run. There is a new **Execute Query to File** action for reports of any size. The release also hardens how PROCESIO generates tokens and keys, and fixes issues in forms, Data Models and the engine. It was released on [RELEASE DATE].
 
 ## New Features
+
+### PROCESIO AI
+
+PROCESIO now has an assistant built in. You describe what you want in plain language, and it works with the processes, forms, Data Stores, schedules and webhooks in the workspace you have open. It can answer a question about them, or build and run something for you.
+
+On the **Dashboard**, PROCESIO AI appears as a card. On every other page, the PROCESIO AI icon in the top bar opens it as a panel next to what you are working on.
+
+* **Chat:** a conversation. Ask about your workspace, or ask the assistant to build or change something, and it tells you what it did.
+* **Autonomous:** you describe a goal, the assistant works through the steps on its own, and it reports what it did when it finishes.
+* **Deleting always needs your confirmation**, in both modes, even if your message already said it was fine to delete.
+* **Try an example** has ready-made prompts grouped by use case, if you are not sure where to start.
+* The assistant can't do anything your own account doesn't have permission to do.
+
+Before you can use it, the workspace needs a credential of type **AI (OpenAI Compatible)**, the same kind the **AI Decisional** action uses. You also turn on your own access once, from **Settings** in the assistant.
+
+![The PROCESIO AI card on the Dashboard, with the prompt box, mode toggle and Try an example](/images/docs/procesio-ai/dashboard-card.png)
+
+Read more in the documentation: [PROCESIO AI](/procesio-ai)
+
+### PROCESIO MCP Server
+
+The **PROCESIO MCP Server** connects an AI assistant, such as Claude, to your PROCESIO workspace. MCP (the Model Context Protocol) is an open standard for connecting AI assistants to external tools. You add one connector with the URL `https://mcp.procesio.app/mcp` and sign in with your PROCESIO account. There is nothing to install and no API key to copy.
+
+* Ask the assistant to build, edit, validate and run **processes**, and to read the status and output of a run.
+* It also works with **forms**, **Data Stores**, **Data Models**, **document templates**, **schedules** and **webhooks**.
+* The assistant acts as you, in the one workspace you select, and can do only what your role already allows.
+* It never sees your password. You sign in to PROCESIO directly.
+* Other MCP clients work too, as long as they support remote servers with OAuth sign-in.
+
+Read more in the documentation: [PROCESIO MCP Server](/docs/developers-guide/procesio-mcp-server)
 
 ### Audit log
 
@@ -73,6 +103,8 @@ Read more in the documentation: [Execute Query to File](/how-to/execute-query-to
 
 **New features**
 
+* **PROCESIO AI**: an assistant on the Dashboard and in the top bar, with Chat and Autonomous modes
+* The **PROCESIO MCP Server**: connect Claude or another MCP client to your workspace
 * The **Audit log**: History panel, workspace Audit log page and CSV export
 * **Process versions**: draft, saved versions and an active version
 * **Execute Query to File**: stream a query result into an XLSX or CSV file
